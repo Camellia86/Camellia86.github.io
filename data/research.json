@@ -2,6 +2,65 @@
   "scholar": "https://scholar.google.com/citations?user=plFrUlgAAAAJ",
   "categories": [
     {
+      "id": "reinforcement-learning",
+      "label": "RL & Post-training",
+      "papers": [
+        {
+          "title": "ReTaCo: Residual-Target Control for On-Policy Distillation",
+          "authors": [
+            "Zixiang Ni",
+            "Zhuo Hu",
+            "Renjie Cao",
+            "Weijie Ren",
+            "Binqin Shi",
+            "Weijia Zhang",
+            "Shuheng Cao",
+            "Zhicheng Shi",
+            "Zhenhao Zhang",
+            "Haomin Wen",
+            "Zhiyuan Hu"
+          ],
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2609.39275",
+          "link_label": "arXiv",
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:qjMakFHDy7sC",
+          "topics": [
+            "On-Policy Distillation",
+            "Distribution Matching"
+          ],
+          "abstract": "On-policy distillation (OPD) trains a student on its own generated prefixes with token-level teacher feedback, but transmitting or storing the teacher's full-vocabulary distribution at every token is costly. Entropy-aware OPD (EOPD) adds forward supervision to reverse KL to help the student recover plausible tokens it underestimates, using only the teacher's top-\\(k\\) probabilities to limit cost. Because EOPD renormalizes these probabilities, its target assigns no mass to the omitted vocabulary. We prove that the resulting loss keeps pushing the student's top-\\(k\\) mass toward one even after the student matches the teacher's relative probabilities within the top-\\(k\\) set, so the teacher itself is not a stationary point whenever the omitted tokens have positive teacher probability. We propose ReTaCo (Residual-Target Control), which keeps the top-\\(k\\) tokens individually and groups the remaining tokens into one residual symbol, and pairs this forward target with a single-sample estimator whose expectation equals the full-vocabulary reverse KL. With teacher top-\\(k\\) mass \\(m\\), the residual target is \\((1-\\beta)(1-m)\\) for \\(\\beta\\in[0,1]\\): \\(\\beta=0\\) preserves the teacher's mass, and larger \\(\\beta\\) moves more mass onto the top-\\(k\\) tokens without changing their relative probabilities. At a fixed prefix, we prove that the population objective has a unique optimum whose top-\\(k\\) mass lies between \\(m\\) and \\(m+\\beta(1-m)\\) and increases monotonically with \\(\\beta\\); at \\(\\beta=0\\), underestimated top-\\(k\\) tokens still receive non-vanishing recovery gradients. Numerical optimization confirms these predictions, and across three teacher-student pairs, ReTaCo outperforms EOPD on most mathematics and code benchmarks.",
+          "abstract_source_url": "https://arxiv.org/abs/2609.39275"
+        }
+      ],
+      "submissions": [
+        {
+          "title": "DGCR: Learning from Local Corrections for Super-Tiny Function Calling Models",
+          "topics": [
+            "Function Calling",
+            "Super-tiny LMM",
+            "Learning from Corrections"
+          ],
+          "abstract": "Reliable function calling makes super-tiny models promising for efficient tool-based automation. However, local errors can invalidate otherwise useful calls, while unsuccessful rollout groups may be discarded without contributing to learning. Dense rewards give partial credit for correct decisions but do not specify how to repair the remaining errors. We introduce Discarded-Group Counterfactual Repair (DGCR) to recover explicit corrective targets from these rollouts. For collector-rejected groups that satisfy a low-reward condition, DGCR uses training references to propose bounded structural edits and verifies their gains under ordinary and fixed call assignments with consistency checks. It then applies gain-weighted supervision to the repaired spans under student-generated prefixes, without assuming that the complete response is correct. On Qwen3-0.6B, DGCR outperforms strong prior methods on both BFCL v3 and ACEBench, suggesting that even discarded rollouts can provide useful learning signals for super-tiny function calling models.",
+          "url": "https://openreview.net/forum?id=odDFZFt7jB",
+          "authors": [
+            "Zixiang Ni",
+            "Qianli Ma"
+          ],
+          "et_al": true,
+          "link_label": "OpenReview"
+        },
+        {
+          "title": "Valuing Data Before Training: Geometric Coverage and Topological Fidelity Outperform Gradient-Based Selection",
+          "topics": [
+            "Training Data Selection",
+            "Geometric Coverage",
+            "Topological Data Analysis"
+          ]
+        }
+      ]
+    },
+    {
       "id": "machine-learning",
       "label": "Pre-training & Machine Learning",
       "papers": [],
@@ -70,65 +129,6 @@
             "Bin Chong"
           ],
           "et_al": true
-        }
-      ]
-    },
-    {
-      "id": "reinforcement-learning",
-      "label": "RL & Post-training",
-      "papers": [
-        {
-          "title": "ReTaCo: Residual-Target Control for On-Policy Distillation",
-          "authors": [
-            "Zixiang Ni",
-            "Zhuo Hu",
-            "Renjie Cao",
-            "Weijie Ren",
-            "Binqin Shi",
-            "Weijia Zhang",
-            "Shuheng Cao",
-            "Zhicheng Shi",
-            "Zhenhao Zhang",
-            "Haomin Wen",
-            "Zhiyuan Hu"
-          ],
-          "venue": "arXiv preprint",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2609.39275",
-          "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:qjMakFHDy7sC",
-          "topics": [
-            "On-Policy Distillation",
-            "Distribution Matching"
-          ],
-          "abstract": "On-policy distillation (OPD) trains a student on its own generated prefixes with token-level teacher feedback, but transmitting or storing the teacher's full-vocabulary distribution at every token is costly. Entropy-aware OPD (EOPD) adds forward supervision to reverse KL to help the student recover plausible tokens it underestimates, using only the teacher's top-\\(k\\) probabilities to limit cost. Because EOPD renormalizes these probabilities, its target assigns no mass to the omitted vocabulary. We prove that the resulting loss keeps pushing the student's top-\\(k\\) mass toward one even after the student matches the teacher's relative probabilities within the top-\\(k\\) set, so the teacher itself is not a stationary point whenever the omitted tokens have positive teacher probability. We propose ReTaCo (Residual-Target Control), which keeps the top-\\(k\\) tokens individually and groups the remaining tokens into one residual symbol, and pairs this forward target with a single-sample estimator whose expectation equals the full-vocabulary reverse KL. With teacher top-\\(k\\) mass \\(m\\), the residual target is \\((1-\\beta)(1-m)\\) for \\(\\beta\\in[0,1]\\): \\(\\beta=0\\) preserves the teacher's mass, and larger \\(\\beta\\) moves more mass onto the top-\\(k\\) tokens without changing their relative probabilities. At a fixed prefix, we prove that the population objective has a unique optimum whose top-\\(k\\) mass lies between \\(m\\) and \\(m+\\beta(1-m)\\) and increases monotonically with \\(\\beta\\); at \\(\\beta=0\\), underestimated top-\\(k\\) tokens still receive non-vanishing recovery gradients. Numerical optimization confirms these predictions, and across three teacher-student pairs, ReTaCo outperforms EOPD on most mathematics and code benchmarks.",
-          "abstract_source_url": "https://arxiv.org/abs/2609.39275"
-        }
-      ],
-      "submissions": [
-        {
-          "title": "DGCR: Learning from Local Corrections for Super-Tiny Function Calling Models",
-          "topics": [
-            "Function Calling",
-            "Small Language Models",
-            "Learning from Corrections"
-          ],
-          "abstract": "Reliable function calling makes super-tiny models promising for efficient tool-based automation. However, local errors can invalidate otherwise useful calls, while unsuccessful rollout groups may be discarded without contributing to learning. Dense rewards give partial credit for correct decisions but do not specify how to repair the remaining errors. We introduce Discarded-Group Counterfactual Repair (DGCR) to recover explicit corrective targets from these rollouts. For collector-rejected groups that satisfy a low-reward condition, DGCR uses training references to propose bounded structural edits and verifies their gains under ordinary and fixed call assignments with consistency checks. It then applies gain-weighted supervision to the repaired spans under student-generated prefixes, without assuming that the complete response is correct. On Qwen3-0.6B, DGCR outperforms strong prior methods on both BFCL v3 and ACEBench, suggesting that even discarded rollouts can provide useful learning signals for super-tiny function calling models.",
-          "url": "https://openreview.net/forum?id=odDFZFt7jB",
-          "authors": [
-            "Zixiang Ni",
-            "Qianli Ma"
-          ],
-          "et_al": true,
-          "link_label": "OpenReview"
-        },
-        {
-          "title": "Valuing Data Before Training: Geometric Coverage and Topological Fidelity Outperform Gradient-Based Selection",
-          "topics": [
-            "Training Data Selection",
-            "Geometric Coverage",
-            "Topological Data Analysis"
-          ]
         }
       ]
     },
