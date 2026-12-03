@@ -1,0 +1,11 @@
+{{ if or .url .arxiv_url .scholar }}
+<div class="research-paper-links">
+  {{ if .url }}
+  <a href="{{ .url }}">{{ .link_label | default "Paper" }} <span aria-hidden="true">↗</span></a>
+  {{ end }}
+  {{ with .arxiv_url }}<a href="{{ . }}">arXiv</a>{{ end }}
+  {{ if .scholar }}
+  <a href="{{ .scholar }}" aria-label="Google Scholar record for {{ .title }}">Scholar <span aria-hidden="true">↗</span></a>
+  {{ end }}
+</div>
+{{ end }}

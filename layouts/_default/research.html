@@ -48,17 +48,7 @@
             {{ partial "research-authors.html" . }}
             <p class="research-venue">{{ .venue }}</p>
             {{ if .under_review }}<p class="research-review-status">Under review</p>{{ end }}
-            {{ if or .url .arxiv_url .scholar }}
-            <div class="research-paper-links">
-              {{ if .url }}
-              <a href="{{ .url }}">{{ .link_label }} <span aria-hidden="true">↗</span></a>
-              {{ end }}
-              {{ with .arxiv_url }}<a href="{{ . }}">arXiv</a>{{ end }}
-              {{ if .scholar }}
-              <a href="{{ .scholar }}" aria-label="Google Scholar record for {{ .title }}">Scholar <span aria-hidden="true">↗</span></a>
-              {{ end }}
-            </div>
-            {{ end }}
+            {{ partial "research-links.html" . }}
             {{ partial "research-details.html" . }}
           </li>
           {{ end }}
@@ -73,6 +63,7 @@
             {{ if reflect.IsMap . }}
             {{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
             {{ partial "research-authors.html" . }}
+            {{ partial "research-links.html" . }}
             {{ partial "research-details.html" . }}
             {{ else }}{{ . }}{{ end }}
           </li>
