@@ -1,0 +1,3 @@
+{{ with .authors }}
+<p class="research-authors">{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}{{ if $.et_al }}, et al.{{ end }}</p>
+{{ end }}

@@ -1,0 +1,14 @@
+{{ with .topics }}
+<ul class="research-topics" aria-label="Research topics">
+  {{ range . }}<li>{{ . }}</li>{{ end }}
+</ul>
+{{ end }}
+{{ with .abstract }}
+<details class="research-abstract">
+  <summary>Abstract</summary>
+  <div class="research-abstract-content">
+    {{ range split . "\n\n" }}<p>{{ . }}</p>{{ end }}
+    {{ with $.abstract_source_url }}<p class="research-abstract-source"><a href="{{ . }}">Abstract source</a></p>{{ end }}
+  </div>
+</details>
+{{ end }}

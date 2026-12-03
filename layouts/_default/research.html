@@ -6,7 +6,7 @@
       <p class="eyebrow">Research</p>
       <h1>{{ site.Params.author }}</h1>
       <p class="research-affiliation">Independent Researcher</p>
-      <p class="research-intro">My research spans machine learning, post-training, agents, AI infrastructure, embodied intelligence, mathematics, and multimodal understanding and generation.</p>
+      <p class="research-intro">My research spans machine learning, post-training, agents, AI infrastructure, embodied intelligence, AI for Science, mathematics, and multimodal understanding and generation.</p>
     </div>
     <div class="research-profile-links" aria-label="Academic profiles">
       <a href="{{ $research.scholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
@@ -33,29 +33,33 @@
           <span class="research-area-number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
           <div>
             <h2 id="{{ .id }}-title">{{ .label }}</h2>
-            {{ with .chinese }}<p lang="zh-CN">{{ . }}</p>{{ end }}
           </div>
         </header>
 
         {{ with .papers }}
-        <h3 class="research-group-label">Publications &amp; preprints</h3>
+        <h3 class="research-group-label">Papers &amp; preprints</h3>
         <ul class="research-paper-list">
           {{ range . }}
           <li class="research-paper">
             <div class="research-paper-heading">
-              <h4><a href="{{ .url }}">{{ .title }}</a></h4>
+              <h4>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h4>
               <span class="research-paper-year">{{ .year }}</span>
             </div>
-            <p class="research-authors">{{ range $i, $author := .authors }}{{ if $i }}, {{ end }}{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+            {{ partial "research-authors.html" . }}
             <p class="research-venue">{{ .venue }}</p>
-            {{ with .review_venue }}<p class="research-review-status">Under review · {{ . }}</p>{{ end }}
+            {{ if .under_review }}<p class="research-review-status">Under review</p>{{ end }}
+            {{ if or .url .arxiv_url .scholar }}
             <div class="research-paper-links">
+              {{ if .url }}
               <a href="{{ .url }}">{{ .link_label }} <span aria-hidden="true">↗</span></a>
+              {{ end }}
               {{ with .arxiv_url }}<a href="{{ . }}">arXiv</a>{{ end }}
               {{ if .scholar }}
               <a href="{{ .scholar }}" aria-label="Google Scholar record for {{ .title }}">Scholar <span aria-hidden="true">↗</span></a>
               {{ end }}
             </div>
+            {{ end }}
+            {{ partial "research-details.html" . }}
           </li>
           {{ end }}
         </ul>
@@ -67,9 +71,9 @@
           {{ range . }}
           <li>
             {{ if reflect.IsMap . }}
-            <a href="{{ .url }}">{{ .title }}</a>
-            {{ with .authors }}<p class="research-authors">{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>{{ end }}
-            {{ with .venue }}<span class="research-review-status">{{ . }}</span>{{ end }}
+            {{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+            {{ partial "research-authors.html" . }}
+            {{ partial "research-details.html" . }}
             {{ else }}{{ . }}{{ end }}
           </li>
           {{ end }}
@@ -79,7 +83,15 @@
         {{ with .ongoing }}
         <h3 class="research-group-label research-submissions-label">Work in progress</h3>
         <ul class="research-submissions research-ongoing">
-          {{ range . }}<li>{{ . }}</li>{{ end }}
+          {{ range . }}
+          <li>
+            {{ if reflect.IsMap . }}
+            {{ .title }}
+            {{ partial "research-authors.html" . }}
+            {{ partial "research-details.html" (dict "topics" .topics) }}
+            {{ else }}{{ . }}{{ end }}
+          </li>
+          {{ end }}
         </ul>
         {{ end }}
       </section>

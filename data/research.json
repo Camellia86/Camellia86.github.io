@@ -4,38 +4,82 @@
     {
       "id": "machine-learning",
       "label": "Pre-training & Machine Learning",
-      "chinese": "预训练与机器学习",
-      "papers": [
+      "papers": [],
+      "submissions": [
         {
-          "title": "CARAT: Do Materials LLMs Reason or Recite?",
-          "authors": [
-            "Jiajun Wu",
-            "Jian Yang",
-            "Zixiang Ni",
-            "Zhenzhu Li",
-            "Bin Chong"
+          "title": "Same Function, Different Dynamics: Understanding Muon’s Response to Reparameterization",
+          "topics": [
+            "Optimization",
+            "Reparameterization",
+            "Training Dynamics"
           ],
-          "venue": "arXiv preprint",
-          "year": 2026,
-          "url": "https://arxiv.org/abs/2609.38340",
-          "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:zYLM7Y9cAGgC"
+          "abstract": "Understanding how parameter representation affects learning is important for optimizer design. Function-preserving reparameterizations reveal this dependence, but update differences alone do not explain how update geometry and optimizer history shape subsequent predictions. To investigate this connection, we develop Local Intervention-Based Response Analysis (Libra), a state-resolved framework for studying Muon's response to reciprocal channel scaling in SwiGLU language models. With consistently transported optimizer state, we show that the response to uniform scaling follows update homogeneity. After scale compensation, we decompose the derivative difference between exact-polar and finite Newton–Schulz updates into normal, amplitude, and off-diagonal components and connect these mechanisms to predictive changes through full-state propagation of original-rule update defects and Jacobian/Fisher readouts. In experiments on 106.57M-parameter language models, off-diagonal response dominates the derivative difference between five-step Newton–Schulz and exact-polar updates, accounting for 65.3–82.1% of the difference energy in the tested random directions. After observable projection, the normal component is strongly suppressed, whereas both amplitude and off-diagonal responses contribute substantially to predictive differences. Independent experiments validate uncalibrated one- and four-step predictions with transported optimizer state. At the largest tested probe budget, retaining direction information roughly halves the one-step relative Kullback–Leibler (KL) error of calibrated magnitude-only predictions. Retained-state measurements reveal how memory and update responses reinforce or cancel each other. These findings characterize how update geometry and optimizer history jointly shape local, short-horizon predictive responses.",
+          "authors": [
+            "Zixiang Ni",
+            "Weijie Ren"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Recast: Retargeting Past Trials for Zeroth-Order Inverse Problems",
+          "topics": [
+            "Derivative-Free Optimization",
+            "Inverse Problems",
+            "Query-Efficient Optimization"
+          ],
+          "abstract": "Zeroth-order Newton methods solve inverse problems by constructing local models from forward queries to guide parameter updates when derivatives are unavailable. Changing observations often require repeated solves of the same fixed deterministic system, but reacquiring local modeling information for each target repeatedly incurs costly forward evaluations. To reduce this cost, we investigate how reusing measured responses across targets can amortize local model acquisition. We introduce Recast, a method for repeated zeroth-order inverse problems that retargets past parameter–response pairs to prepare local solves for new targets. We view optimization experience as reusable system-response measurements that can supply local modeling information for later targets. We observe that changing the desired output of a fixed deterministic system shifts residuals while preserving their differences at fixed parameter points, so trials collected for one target remain usable for modeling another. For squared-output matching, Recast retains parameter–response pairs from previous trials and replaces fresh initialization measurements with geometrically selected historical observations whose residuals are recomputed for the new target. In the Heston calibration experiment, Recast reduces preparation-inclusive forward calls by 26.7% relative to matched fresh model construction, with every target reached. On public YCB-V, mean MSSD/MSPD recall rises from 63.13% to 71.58% with 32.91% fewer calls than matched fresh acquisition.",
+          "authors": [
+            "Zixiang Ni",
+            "Weijie Ren"
+          ],
+          "et_al": true
         }
       ],
-      "submissions": [
-        "Same Function, Different Dynamics: Understanding Muon’s Response to Reparameterization",
-        "Recast: Retargeting Past Trials for Zeroth-Order Inverse Problems"
-      ],
       "ongoing": [
-        "Learning and Preserving Functional Structure in Mixture-of-Experts Models",
-        "Where Weight Noise Helps: Stage-Specific Exploration and Retained Competence",
-        "Tracing Attention Sources Through Hidden States with Finite-Path Jacobian Transport"
+        {
+          "title": "Learning and Preserving Functional Structure in Mixture-of-Experts Models",
+          "topics": [
+            "Sparse Mixture of Experts",
+            "Routing Dynamics",
+            "Expert Specialization"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Where Weight Noise Helps: Stage-Specific Exploration and Retained Competence",
+          "topics": [
+            "Parameter-Space Exploration",
+            "Language Model Post-Training",
+            "Competence Retention"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Tracing Attention Sources Through Hidden States with Finite-Path Jacobian Transport",
+          "topics": [
+            "Mechanistic Interpretability",
+            "Hidden-State Decomposition",
+            "Jacobian Transport"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        }
       ]
     },
     {
       "id": "reinforcement-learning",
       "label": "RL & Post-training",
-      "chinese": "强化学习与后训练",
       "papers": [
         {
           "title": "ReTaCo: Residual-Target Control for On-Policy Distillation",
@@ -56,29 +100,84 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2609.39275",
           "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:qjMakFHDy7sC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:qjMakFHDy7sC",
+          "topics": [
+            "On-Policy Distillation",
+            "Language Model Alignment",
+            "Knowledge Distillation"
+          ],
+          "abstract": "On-policy distillation (OPD) trains a student on its own generated prefixes with token-level teacher feedback, but transmitting or storing the teacher's full-vocabulary distribution at every token is costly. Entropy-aware OPD (EOPD) adds forward supervision to reverse KL to help the student recover plausible tokens it underestimates, using only the teacher's top-\\(k\\) probabilities to limit cost. Because EOPD renormalizes these probabilities, its target assigns no mass to the omitted vocabulary. We prove that the resulting loss keeps pushing the student's top-\\(k\\) mass toward one even after the student matches the teacher's relative probabilities within the top-\\(k\\) set, so the teacher itself is not a stationary point whenever the omitted tokens have positive teacher probability. We propose ReTaCo (Residual-Target Control), which keeps the top-\\(k\\) tokens individually and groups the remaining tokens into one residual symbol, and pairs this forward target with a single-sample estimator whose expectation equals the full-vocabulary reverse KL. With teacher top-\\(k\\) mass \\(m\\), the residual target is \\((1-\\beta)(1-m)\\) for \\(\\beta\\in[0,1]\\): \\(\\beta=0\\) preserves the teacher's mass, and larger \\(\\beta\\) moves more mass onto the top-\\(k\\) tokens without changing their relative probabilities. At a fixed prefix, we prove that the population objective has a unique optimum whose top-\\(k\\) mass lies between \\(m\\) and \\(m+\\beta(1-m)\\) and increases monotonically with \\(\\beta\\); at \\(\\beta=0\\), underestimated top-\\(k\\) tokens still receive non-vanishing recovery gradients. Numerical optimization confirms these predictions, and across three teacher-student pairs, ReTaCo outperforms EOPD on most mathematics and code benchmarks.",
+          "abstract_source_url": "https://arxiv.org/abs/2609.39275"
         }
       ],
       "submissions": [
-        "DGCR: Learning from Local Corrections for Super-Tiny Function Calling Models",
-        "Valuing Data Before Training: Geometric Coverage and Topological Fidelity Outperform Gradient-Based Selection"
+        {
+          "title": "DGCR: Learning from Local Corrections for Super-Tiny Function Calling Models",
+          "topics": [
+            "Reinforcement Learning",
+            "Function Calling",
+            "Local Correction"
+          ],
+          "abstract": "Reliable function calling makes super-tiny models promising for efficient tool-based automation. However, local errors can invalidate otherwise useful calls, while unsuccessful rollout groups may be discarded without contributing to learning. Dense rewards give partial credit for correct decisions but do not specify how to repair the remaining errors. We introduce Discarded-Group Counterfactual Repair (DGCR) to recover explicit corrective targets from these rollouts. For collector-rejected groups that satisfy a low-reward condition, DGCR uses training references to propose bounded structural edits and verifies their gains under ordinary and fixed call assignments with consistency checks. It then applies gain-weighted supervision to the repaired spans under student-generated prefixes, without assuming that the complete response is correct. On Qwen3-0.6B, DGCR outperforms strong prior methods on both BFCL v3 and ACEBench, suggesting that even discarded rollouts can provide useful learning signals for super-tiny function calling models.",
+          "url": "https://openreview.net/forum?id=odDFZFt7jB",
+          "authors": [
+            "Zixiang Ni",
+            "Qianli Ma"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Valuing Data Before Training: Geometric Coverage and Topological Fidelity Outperform Gradient-Based Selection",
+          "topics": [
+            "Data Selection",
+            "Dataset Geometry",
+            "Topological Data Analysis"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        }
       ]
     },
     {
       "id": "agents",
       "label": "Agents",
-      "chinese": "智能体",
       "papers": [],
       "submissions": [],
       "ongoing": [
-        "Deep Request, Shallow Candidates: Block-Influence-Guided Asymmetric Depth Allocation for Multi-Candidate Reward Modeling",
-        "Rereading the Past without Reading More: Budget-Matched Evidence Recovery for Conversational Memory"
+        {
+          "title": "Deep Request, Shallow Candidates: Block-Influence-Guided Asymmetric Depth Allocation for Multi-Candidate Reward Modeling",
+          "topics": [
+            "Reward Modeling",
+            "Adaptive Computation",
+            "KV Reuse"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Rereading the Past without Reading More: Budget-Matched Evidence Recovery for Conversational Memory",
+          "topics": [
+            "Long-Term Agent Memory",
+            "Evidence Recovery",
+            "Conversational Memory"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        }
       ]
     },
     {
       "id": "ai-infra",
       "label": "AI Infra",
-      "chinese": "AI 基础设施",
       "papers": [
         {
           "title": "Where KV-Cache Error Lives in Looped Language Models: A Diagnostic Study of Ouro and Huginn",
@@ -93,11 +192,17 @@
           ],
           "venue": "Manuscript",
           "year": 2026,
-          "url": "https://openreview.net/forum?id=jXia66fG0r",
-          "link_label": "OpenReview",
+          "link_label": "arXiv",
           "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:W7OEmFMy1HYC",
-          "review_venue": "MLSys 2027",
-          "arxiv_url": "https://arxiv.org/abs/2610.41825"
+          "under_review": true,
+          "topics": [
+            "KV Cache",
+            "Looped Language Models",
+            "Inference Diagnostics"
+          ],
+          "abstract": "A looped language model applies one block of layers 4 times per token and keeps a key/value (KV) plane for each loop. We study where storage error changes the next-token distribution and how shared-weight error accumulates, using Ouro-1.4B (4 loops) on GSM8K and MATH and Huginn-0125 (32 loops) on GSM8K-derived chains, with dense, simulated quantization. Per unit of error, values carry 94% of the diagonal Fisher mass, but measured KL is dominated by keys with larger quantization errors. Local second-order prediction follows the measured KL of typical sequences, including 136 held-out chains, but misses a few confident rows, and a local second-order factor for shared weights at 32 loops ranges from 1.65 (INT8) to 4.09 (INT4), so it depends on the error direction. A cell-level allocator lowers one-step KL at 25-48% of BF16 bytes, while paired task-accuracy comparisons depend on budget and the 25% gap against K4V2 shrinks to near zero under a post hoc answer-extraction check. A later Ouro-2.6B test retains the key/value split but falsifies measured-cost allocation's advantage over Fisher at 31%; across all 21 ledger registrations, 60 of 176 criteria failed.",
+          "abstract_source_url": "https://arxiv.org/abs/2610.41825",
+          "url": "https://arxiv.org/abs/2610.41825"
         },
         {
           "title": "Recency Is the Wrong Axis: A Negative Result on Windowed Deepest-Plane KV Caching in Looped Language Models",
@@ -114,7 +219,14 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2610.34436",
           "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:Y0pCki6q_DkC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:Y0pCki6q_DkC",
+          "topics": [
+            "KV Cache",
+            "Looped Language Models",
+            "Approximate Inference"
+          ],
+          "abstract": "Looped language models reuse one block of layers over \\(R\\) recurrent steps but store a key-value (KV) plane for each step. Keeping only the deepest plane shrinks the cache up to \\(R\\)-fold. A natural repair, which we call RIPE, keeps every plane for the \\(W\\) most recent positions and shares the deepest plane elsewhere. This repair acts on the wrong axis: across three looped models, the cost of sharing is set by how far the late loops' planes have converged (ripeness) and by which positions share, not by recency. On Raven-Llama the deep planes sit within the bf16 rounding floor, so no window is needed. On Huginn-0125 a 64-position window removes most of a concentrated replay-error tail (9 to 1 positions over 48 prompts), yet in a real self-speculative decoder the policy is slower and larger than the deepest plane alone and not measurably closer to full-cache decoding. On Ouro-1.4B the prompt lies outside any 16-64-position window: on 24 GSM8K questions with a 2048-token budget, the full cache and a FlashLoop baseline finish 23 answers and RIPE at most 2, although physical storage matches the emulated policy bitwise. Sensitivity and ripening models fitted on Huginn and Raven explain their contrast, and Ouro's own report that prompt-side sharing is harmful explains the third. Separately, bf16 execution-shape effects are as large as the cache effects being measured. Recent-window repair of shared-plane caches should not be adopted without a per-model ripeness test. We release ten pre-registered batches with every failed prediction.",
+          "abstract_source_url": "https://arxiv.org/abs/2610.34436"
         },
         {
           "title": "ScaleRLT: Exact Log-Probabilities and Fast Deferred Rollouts for Reinforcement Learning on Looped Transformers",
@@ -127,7 +239,14 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2610.34427",
           "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:Tyk-4Ss8FVUC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:Tyk-4Ss8FVUC",
+          "topics": [
+            "Reinforcement Learning Systems",
+            "Looped Transformers",
+            "Rollout Efficiency"
+          ],
+          "abstract": "Looped language models such as Ouro reuse one block of layers several times per token. A rollout engine can batch the deeper loops of several response positions and run them only when a deep readout is due. This deferred schedule is fast, but the learner of an on-policy RL algorithm recomputes the sampled tokens' log-probabilities with a dense pass, and the two computations differ in floating point: in FP32 at 4096 tokens about 18% of the sampled tokens miss a \\(10^{-5}\\) same-weight gate, and with bf16 weights nearly every token does. We use a hybrid learner log-probability, \\(\\ell=\\ell_{\\mathrm{dense}}+\\mathrm{sg}(\\ell_{\\mathrm{sched}}-\\ell_{\\mathrm{dense}})\\), where \\(\\mathrm{sg}\\) denotes stop-gradient. Its value is a no-grad replay through the rollout's own schedule, and its gradient is the dense learner's. The replay reproduces the rollout bit for bit in all 167 FP32 and 28 bf16 real-weight cells we ran on three platforms, including rollouts whose batch shrinks at stop tokens, and the gradient has the same FP32 error as other dense implementations in all 102 pre-registered comparisons from 96 to 4096 tokens; the full GRPO loss of a training step matches a float64 reference to \\(3.1\\times10^{-4}\\). On one GPU, deferral raises rollout throughput by \\(1.47\\) to \\(1.56\\times\\), and by \\(1.18\\) to \\(1.54\\times\\) once every step runs from CUDA graphs, bit for bit. In a two-node GRPO loop, one-wave KV admission and CUDA graphs shorten an update by \\(2.71\\times\\) with the gate bitwise at every update, and four nodes keep the update time within 2% at the same per-GPU load. In 100-update runs held-out GSM8K accuracy rose from 23% to 82% with the mixed-depth readout that deferral relies on and from 34% to 90% with the native readout, which reached a higher accuracy in less time. For looped models beyond one node we analyse a ring mapping of layers to GPUs and measure its communication paths.",
+          "abstract_source_url": "https://arxiv.org/abs/2610.34427"
         },
         {
           "title": "FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models",
@@ -140,7 +259,14 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2611.34492",
           "link_label": "arXiv",
-          "review_venue": "OSDI"
+          "under_review": true,
+          "topics": [
+            "Fixed-Point Decoding",
+            "Recurrent-Depth Models",
+            "Inference Acceleration"
+          ],
+          "abstract": "Recurrent-depth language models generate each token by iterating a shared block of layers until its hidden state converges. Inference methods for these models decide when to stop the iteration, yet every token still starts from random noise and pays the full cost of converging. We show that where the iteration starts is a second, independent lever. A token's fixed point is predictable from the state at which the previous token stopped, after a learned change of coordinates, and we introduce FlyingStart, a linear warm start that is fitted in closed form on the frozen model and costs under 5% of one loop. The iteration and its stopping rule are unchanged, so the exit criterion certifies the same distance to the fixed point from any start: a better start removes loops at unchanged accuracy. On Huginn-0125, FlyingStart matches the accuracy of the strongest training-free baseline with 14--19% fewer decoding layers, raises batched throughput by 16--18% in two serving engines, and adds a further 10--14% on top of self-speculative decoding. A contraction analysis predicts the number of loops saved on all four models we study, including one where the prediction was recorded before any evaluation, and token by token on Huginn, and it identifies when a warm start pays off: the saving grows with the number of loops a model needs to converge.",
+          "abstract_source_url": "https://arxiv.org/abs/2611.34492"
         },
         {
           "title": "How Far Does Second-Order Linear Response Predict Quantization Mismatch? Pre-Registered Measurements on Five Language Models",
@@ -152,14 +278,19 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2611.12634",
           "link_label": "arXiv",
-          "review_venue": "OSDI"
+          "under_review": true,
+          "topics": [
+            "Quantization",
+            "Linear Response",
+            "Language Model Diagnostics"
+          ],
+          "abstract": "Serving systems choose a weight format for each model and deployment. A low-cost screen predicts the resulting KL divergence from the unquantized model's Fisher information using \\(\\tfrac12\\Delta^\\top F\\Delta\\), the expansion underlying Hessian-aware and second-order post-training quantizers. We assess the reliability of this screen in GPU batches with channel-wise int8, per-tensor fp8 and group-wise int4 on Qwen3-8B, Qwen3-4B, OLMo-2-7B, Qwen3-32B and Qwen3-30B-A3B. Relative predictions hold across a 16-fold range of perturbation scales, int4 group sizes and rounding modes, while absolute predictions are heavy-tailed. A trimmed average brings 10 of 12 cells on Qwen3-4B and OLMo-2 within 15% of measured KL. The MoE model exhibits nonquadratic response at small perturbations, with int8 KL scaling as \\(\\alpha^{0.63}\\). Computing per-sequence gradients in bf16 can cause fourfold prediction errors. We trace these errors to arithmetic in the lower half of the backward pass and eliminate them by using fp32 there. Batch-invariant kernels run at 0.55 times the throughput, while changes in reduction order introduce a floor of 0.17-0.22 nats per sequence. We build a screener with one streamed fp32 Fisher pass, trimmed tensor-block predictions with a band, a flag for aligned tensors and per-layer format allocation. On the unseen Mistral-7B-v0.3 family, all six predictions fall within the band, all three KL budgets are met, and vLLM throughput is predicted within 0.4%.",
+          "abstract_source_url": "https://arxiv.org/abs/2611.12634"
         }
       ],
       "submissions": [
         {
           "title": "Tile Capacity Bounds Query Grouping for Sparse MLA Attention",
-          "url": "https://openreview.net/forum?id=qn5WL6MHw9",
-          "venue": "MLSys 2027",
           "authors": [
             "Dezhen Lu",
             "Chutian Wang",
@@ -169,30 +300,41 @@
             "Xingquan Kong",
             "Jiaxing Yang",
             "Jiarui Guo"
+          ],
+          "topics": [
+            "Sparse Attention",
+            "Attention Kernels",
+            "Query Grouping"
           ]
         },
         {
           "title": "Load or Recompute from Shared Tiers: Characterizing and Planning KV Restoration for Agent Serving",
-          "url": "https://openreview.net/forum?id=OE26w8aNnW",
-          "venue": "MLSys 2027",
           "authors": [
             "Runguo Li",
             "Xuhan Sheng",
             "Dezhen Lu",
             "Zixiang Ni",
             "Yuchen Tang"
+          ],
+          "topics": [
+            "KV Cache Restoration",
+            "Agent Serving",
+            "Memory Hierarchies"
           ]
         },
         {
           "title": "SpillKV: An SSD Session Store for Long-Context Multi-Turn Inference on One GPU",
-          "url": "https://openreview.net/forum?id=v7axZ5EQ8j",
-          "venue": "MLSys 2027",
           "authors": [
             "Runguo Li",
             "Xuhan Sheng",
             "Dezhen Lu",
             "Zixiang Ni",
             "Yuchen Tang"
+          ],
+          "topics": [
+            "KV Cache Offloading",
+            "SSD Storage",
+            "Multi-Turn Inference"
           ]
         }
       ]
@@ -200,17 +342,104 @@
     {
       "id": "embodied-intelligence",
       "label": "Embodied Intelligence & Physical AI",
-      "chinese": "具身智能与物理 AI",
       "papers": [],
       "submissions": [
-        "Inverse-Conditioned World Models: Shaping Action Responses for Visual Control",
-        "ForeRank: Reusing Established Grasps for Dexterous Transport"
+        {
+          "title": "Inverse-Conditioned World Models: Shaping Action Responses for Visual Control",
+          "topics": [
+            "World Models",
+            "Visual Control",
+            "Representation Learning"
+          ],
+          "abstract": "Visual world models support goal-directed control by predicting the consequences of candidate actions in a learned state space. However, regularizing the latent marginal alone does not bound the sensitivity of local action recovery to latent errors. We show that even exact marginal isotropy permits arbitrarily ill-conditioned local action responses and introduce Inverse-Conditioned LeWorldModel (IC-LeWM), a joint-embedding predictive model offering two independently usable approaches to action-response learning beyond marginal regularization. Inverse co-training (ICT) supervises the encoder by recovering actions from observed trajectory pairs; action-Jacobian regularization (AJR) shapes the predictor's response to nearby actions. A linear-Gaussian analysis motivates AJR's scaled-isometry target: equal nonzero singular values minimize action-recovery risk at fixed rank and total gain. Across four visual-control domains and five control interfaces, IC-LeWM configurations using ICT or AJR achieve a mean absolute success-rate gain of 5.12% over LeWM, with equal weight per domain–interface pair. The gains averaged across domains are 4.75% for CEM planning and 3.83% for direct control with freshly trained inverse heads. Geometric diagnostics further show that improved predictor conditioning alone does not ensure better control, so response shaping must also preserve predictive utility.",
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "ForeRank: Reusing Established Grasps for Dexterous Transport",
+          "topics": [
+            "Dexterous Manipulation",
+            "Test-Time Control",
+            "Grasp Continuation"
+          ],
+          "abstract": "Dexterous transport requires moving an object to a new pose while sustaining its grasp, and its central challenge is to coordinate wrist motion with finger contact. Generative policies can jointly propose wrist and finger actions, yet selecting a plausible action sequence leaves the execution problem of sustaining the current load-bearing grasp. Subsequent commands may weaken the grip if they change the targets that keep the fingers pressed against the object. Meanwhile, the grasped object's offset from the wrist's rotation center causes wrist rotation to change its position, so compensating translation is needed to preserve the intended transport path. To address these problems, we introduce ForeRank, a test-time control framework that combines outcome-based action ranking with grasp-continuation control. The framework selects action chunks by their predicted terminal-outcome differences and uses explicit transport control to continue the established grasp once the hand supports the object's weight. Inspired by prestressed structures, this control retains the finger targets active under load to sustain the grasp command. It also uses initial contacts to locate a proxy for the carried region, plans the proxy's motion, and recovers compensating wrist translation under a prescribed rotation for bounded-feedback tracking. To account for uncertainty in the lever estimate, we prove that this inverse uniquely minimizes worst-case position error under a fixed-lever model with an uncertainty ball centered on the estimate. We also establish ContactRank-Bench to assess how general generative policies maintain grasps and change object pose with a dexterous hand, with grasping, reorientation, and transport tasks and a paired evaluation protocol in MuJoCo with a LEAP hand. ForeRank improves success by an absolute 8.5% over General Policy Composition (GPC) adapted to LEAP using the same demonstration pool, and paired ablations support the complementary role of grasp continuation during transport.",
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        }
+      ]
+    },
+    {
+      "id": "ai4sci",
+      "label": "AI4Sci",
+      "papers": [
+        {
+          "title": "CARAT: Do Materials LLMs Reason or Recite?",
+          "authors": [
+            "Jiajun Wu",
+            "Jian Yang",
+            "Zixiang Ni",
+            "Zhenzhu Li",
+            "Bin Chong"
+          ],
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2609.38340",
+          "link_label": "arXiv",
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:zYLM7Y9cAGgC",
+          "topics": [
+            "Scientific Reasoning",
+            "Materials Language Models",
+            "Evaluation"
+          ],
+          "abstract": "When a materials LLM answers a question about crystal structure, does it reason from the structure or copy an answer already printed in its input? Accuracy cannot tell: a structural description often prints the very field it is scored against. CARAT holds question and gold answer fixed across eight matched views, names each structural relation separately in GraphSpace, and adds matched fine-tuning, answer masking, evidence injection, paired inference, and a rule that can withhold claims. First, on the benchmark's hardest families the grounded view is worth 17.3 points over formula inputs. Second, we turn that scrutiny on ourselves. GraphSpace beats a plain periodic graph by 19.3 points, but that margin is two effects at once: where the plain rendering carries everything the question needs it is 1.96 points, and where it omits those fields entirely, 46.7 points. The headline mostly measures what the baseline lacked, not how evidence is presented. Third, we attack our own benchmark. A rule that skips the link and reads the list directly answers four of seven hardened families, so we rebuilt it until eleven such shortcuts sat near chance. The frozen model quotes that link yet answers the same when we redirect it, on 95.6% of paired cases: it repeats the relation without using it. After matched supervision it reaches 99.8%, and deleting the link drops it to 23.4%, below the 27.0% the best shortcut reaches: both steps are learnable.",
+          "abstract_source_url": "https://arxiv.org/abs/2609.38340"
+        },
+        {
+          "title": "CrysRelax-JEPA: Accelerating Crystal Discovery through MeanFlow-Guided Pre-Relaxation Screening",
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong",
+            "Jiajun Wu",
+            "Zhenzhu Li",
+            "Jian Yang"
+          ],
+          "venue": "Manuscript",
+          "year": 2026,
+          "topics": [
+            "Crystal Discovery",
+            "Relaxation Prediction",
+            "Generative Models for Materials"
+          ],
+          "abstract": "Discovering stable and novel crystals can expand the range of materials available for energy storage, catalysis, and other applications. To accelerate crystal discovery, Crys-JEPA, a joint-embedding predictive architecture for crystals, uses an energy-aware latent space for rapid stability assessment within a screening-and-refinement pipeline. We focus on reducing the physical-relaxation budget to accelerate this discovery process because many candidates are discarded before generator fine-tuning yet still undergo physical relaxation. Identifying worthwhile candidates in advance can avoid much of this cost, but initial geometry alone provides unreliable evidence of relaxed-state quality. To obtain reliable screening guidance at low computational cost, we introduce CrysRelax-JEPA (CRJ), which predicts the relaxed structure associated with an initial crystal. We show that transport between paired initial and relaxed crystals admits a conditional mean-flow formulation. We learn this transformation with a network that directly outputs crystal geometry and is supervised by a velocity-space objective and paired endpoints. The frozen JEPA encoder then compares the predicted crystals with training references to guide physical verification and generator refinement. Earlier MP-20 experiments with scalar relaxed-state JEPA prediction retain a comparable fraction of valid, stable, unique, and novel (V.S.U.N.) crystals with a 60% reduction in relaxation budget relative to the raw candidate pool. Further scalar-prediction experiments support controllable composition guidance through multi-element preferences and achieve generation quality beyond the original pipeline."
+        }
+      ],
+      "submissions": [
+        {
+          "title": "MOIRE: Scientific Admission of Complete Solutions for Materials Reasoning",
+          "authors": [
+            "Jiajun Wu",
+            "Wei Zhang",
+            "Zixiang Ni",
+            "Zhenzhu Li",
+            "Bin Chong",
+            "Jian Yang"
+          ],
+          "topics": [
+            "Materials Reasoning",
+            "Scientific Verification"
+          ]
+        }
       ]
     },
     {
       "id": "mathematics",
       "label": "Mathematics",
-      "chinese": "数学",
       "papers": [
         {
           "title": "The Quartic Hessian Conjecture in Dimension Four",
@@ -221,7 +450,14 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2608.14217",
           "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:9yKSN-GCB0IC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:9yKSN-GCB0IC",
+          "topics": [
+            "Algebraic Geometry",
+            "Hessian Conjecture",
+            "Polynomial Maps"
+          ],
+          "abstract": "The Hessian conjecture asks whether a polynomial with nonzero constant Hessian determinant has a polynomial gradient inverse. It is known in dimensions at most three, false in dimensions at least five, and open in dimension four. We prove its four-variable quartic case. The top homogeneous part has zero Hessian determinant and, by the four-dimensional homogeneous Hesse theorem, is a cone. We divide its cone representative into three exhaustive types: a genuinely ternary quartic with nonzero ternary Hessian, a genuinely binary quartic, and a fourth power of a linear form. In the first type, the degree-seven determinant equation forces the cubic part to be affine-linear in the cone direction. In the binary type, the degree-six equation gives a constant null direction in a two-variable Hessian of the cubic part. In the unary type, the degree-five equation and a constant-direction lemma give the same conclusion. Every type therefore reduces to \\[ f=P(x_1,x_2,x_3)+x_4Q(x_1,x_2,x_3)+a x_4^2, \\qquad \\deg Q\\leq2. \\] We prove, independently of the degree or top part of \\(P\\), that every constant-Hessian polynomial of this form has a polynomial gradient inverse. The branch \\(a\\ne0\\) descends from the known three-dimensional Hessian conjecture after a Schur complement. When \\(a=0\\), an isotropic-cone rank analysis eliminates rank two, solves the rank-one exception by an explicit triangular inverse, and reduces rank zero to the two-dimensional Hessian conjecture. The coupled degree-six identity is retained throughout; no component with respect to a fixed quadratic form is separated.",
+          "abstract_source_url": "https://arxiv.org/abs/2608.14217"
         }
       ],
       "submissions": []
@@ -229,7 +465,6 @@
     {
       "id": "multimodal",
       "label": "Multimodal Understanding & Generation",
-      "chinese": "多模态理解与生成",
       "papers": [
         {
           "title": "Read Between the Stickers: Sentiment-Prior Reasoning with Learnable Verbalized Rules for Multimodal Chat Analysis",
@@ -250,7 +485,14 @@
           "year": 2026,
           "url": "https://arxiv.org/abs/2609.13173",
           "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:UeHWp8X0CEIC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:UeHWp8X0CEIC",
+          "topics": [
+            "Multimodal Sentiment Analysis",
+            "Vision-Language Reasoning",
+            "Rule Learning"
+          ],
+          "abstract": "Multimodal chat analysis of social media stickers (MCAS) benefits from jointly modeling text and sticker semantics, yet it is inherently challenged by the interference between sentiment and intent recognition. Although existing multi-task approaches achieve competitive performance, they largely ignore this inter-task interference and offer little explicit reasoning about how these two predictions are made. To address this issue, we propose ExCoVer, an Explicit Chain-of-Thought framework with Verbalized rules learning that integrates sentiment-prior reasoning with learnable discrimination rules to produce explicit reasoning chains for sentiment and intent predictions. Specifically, ExCoVer consists of two components: (1) Sentiment-Prior Chain-of-Thought (SP-CoT), which detects cross-modal sentiment conflicts and uses the dominant sentiment as a prior to mitigate inter-task interference and narrow the candidate intent space; and (2) Verbalized Rules Learning for Confusing Intent Discrimination (VRLCID), which treats discrimination rules as learnable parameters and optimizes them via learner, optimizer, and regularizer agents to suppress spurious correlations and distinguish confusing intents. Extensive experiments on CSMSA and MSAIRS datasets demonstrate that ExCoVer achieves state-of-the-art performance while providing explicit reasoning chains.",
+          "abstract_source_url": "https://arxiv.org/abs/2609.13173"
         },
         {
           "title": "TFVP-MLLM: Training-Free Visual Prompting Multimodal Large Language Model for Remote Sensing Image Classification",
@@ -268,7 +510,12 @@
           "year": 2026,
           "url": "https://doi.org/10.1109/tgrs.2026.3715010",
           "link_label": "Paper",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:2osOgNQ5qMEC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:2osOgNQ5qMEC",
+          "topics": [
+            "Visual Prompting",
+            "Remote Sensing",
+            "Multimodal Language Models"
+          ]
         },
         {
           "title": "TFDepth: Text-guided multi-scale fusion network for monocular depth estimation",
@@ -286,7 +533,12 @@
           "year": 2026,
           "url": "https://doi.org/10.1016/j.neucom.2026.132781",
           "link_label": "Paper",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:IjCSPb-OGe4C"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:IjCSPb-OGe4C",
+          "topics": [
+            "Monocular Depth Estimation",
+            "Vision-Language Fusion",
+            "Scene Understanding"
+          ]
         },
         {
           "title": "T2R-pix2pix: A method for constructing rural thematic road network based on pix2pix",
@@ -301,7 +553,12 @@
           "year": 2025,
           "url": "https://doi.org/10.1016/j.compag.2025.109911",
           "link_label": "Paper",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:d1gkVwhDpl0C"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:d1gkVwhDpl0C",
+          "topics": [
+            "Image-to-Image Translation",
+            "Agricultural AI",
+            "Road Network Generation"
+          ]
         },
         {
           "title": "T2R-GAN: A CGAN-based model for rural thematic road extraction",
@@ -313,7 +570,14 @@
           "year": 2024,
           "url": "https://doi.org/10.1007/978-3-031-78389-0_18",
           "link_label": "Paper",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:u-x6o8ySG0sC"
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:u-x6o8ySG0sC",
+          "topics": [
+            "Conditional GANs",
+            "Agricultural AI",
+            "Road Extraction"
+          ],
+          "abstract": "Rural roads extracted from agricultural machinery trajectories have significant research value. Due to the intricate network of rural roads and the large difference in the density of agricultural machinery trajectories, traditional road extraction methods struggle to perform effectively on rural roads with complex topology and on agricultural machinery trajectories with obscure road features. Therefore, this paper proposes a CGAN-based model named T2R-GAN (Trajectory to Road-GAN) for rural thematic road extraction, which learns the trajectory-to-road feature mapping through continuous adversarial training between the ELAU-Net generator and the PatchGAN discriminator to adapt to trajectories of various densities. ELAU-Net is an efficient network that utilizes an encoder-decoder structure and ELA modules to enhance the capture of obscure road features between sparse trajectories. To enhance model performance and reduce the risk of overfitting, bilateral hinge loss is designed to train our model to enhances the discriminator’s discriminative ability to facilitate the generator to generate more realistic roads improve the generalization of the model. To verify the effectiveness of T2R-GAN in extracting roads from agricultural trajectory data, this paper selects the real agricultural trajectory data from Henan Province, China in June 2021 as the dataset for verification. The experimental results show that the proposed method achieves 79.23% \\(F1_{score}\\) , which is 5.53% higher than the previous state-of-art. The proposed T2R-GAN provides a novel and effective approach for extracting rural thematic roads from agricultural machinery trajectories for the first time.",
+          "abstract_source_url": "https://doi.org/10.1007/978-3-031-78389-0_18"
         }
       ],
       "submissions": []
