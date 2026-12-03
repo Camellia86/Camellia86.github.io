@@ -134,7 +134,7 @@
     },
     {
       "id": "agents",
-      "label": "Agents",
+      "label": "Agent & Harness & RSI",
       "papers": [],
       "submissions": [],
       "ongoing": [
@@ -157,6 +157,30 @@
             "Long-Term Agent Memory",
             "Retrieval-Augmented Generation",
             "Conversational Question Answering"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "Mimic Monster: A Society of Agents for Recursive Self-Improvement",
+          "topics": [
+            "RSI",
+            "Multi-Agent"
+          ],
+          "authors": [
+            "Zixiang Ni",
+            "Bin Chong"
+          ],
+          "et_al": true
+        },
+        {
+          "title": "CRUCIBLE-Loop: Learning When to Self-Improve for Materials Discovery",
+          "topics": [
+            "RSI",
+            "Materials Discovery"
           ],
           "authors": [
             "Zixiang Ni",

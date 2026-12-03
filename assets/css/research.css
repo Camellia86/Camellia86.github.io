@@ -25,12 +25,6 @@
   letter-spacing: -0.045em;
 }
 
-.research-affiliation {
-  margin: 1.1rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
 .research-intro {
   max-width: 39rem;
   margin: 1rem 0 0;
@@ -83,6 +77,7 @@
 
 .research-nav-label {
   margin: 0 0 1rem;
+  font-size: 0.875rem;
 }
 
 .research-sidebar ol {
@@ -102,7 +97,7 @@
   gap: 0.8rem;
   padding-block: 0.85rem;
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 1rem;
   line-height: 1.6;
   text-decoration: none;
 }
@@ -114,7 +109,7 @@
 .research-nav-count {
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.875rem;
 }
 
 .research-area {
@@ -374,7 +369,7 @@
 
   .research-sidebar a {
     padding-block: 0.65rem;
-    font-size: 0.72rem;
+    font-size: 0.9375rem;
   }
 
   .research-area-heading {
