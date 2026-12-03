@@ -25,6 +25,11 @@
       "submissions": [
         "Same Function, Different Dynamics: Understanding Muon’s Response to Reparameterization",
         "Recast: Retargeting Past Trials for Zeroth-Order Inverse Problems"
+      ],
+      "ongoing": [
+        "Learning and Preserving Functional Structure in Mixture-of-Experts Models",
+        "Where Weight Noise Helps: Stage-Specific Exploration and Retained Competence",
+        "Tracing Attention Sources Through Hidden States with Finite-Path Jacobian Transport"
       ]
     },
     {
@@ -60,6 +65,17 @@
       ]
     },
     {
+      "id": "agents",
+      "label": "Agents",
+      "chinese": "智能体",
+      "papers": [],
+      "submissions": [],
+      "ongoing": [
+        "Deep Request, Shallow Candidates: Block-Influence-Guided Asymmetric Depth Allocation for Multi-Candidate Reward Modeling",
+        "Rereading the Past without Reading More: Budget-Matched Evidence Recovery for Conversational Memory"
+      ]
+    },
+    {
       "id": "ai-infra",
       "label": "AI Infra",
       "chinese": "AI 基础设施",
@@ -73,14 +89,15 @@
             "Yuchen Tang",
             "Xingquan Kong",
             "Jiaxing Yang",
-            "Jiarui Guo",
-            "Lingxiang Gao"
+            "Jiarui Guo"
           ],
-          "venue": "arXiv preprint",
+          "venue": "Manuscript",
           "year": 2026,
-          "url": "https://arxiv.org/abs/2610.41825",
-          "link_label": "arXiv",
-          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:W7OEmFMy1HYC"
+          "url": "https://openreview.net/forum?id=jXia66fG0r",
+          "link_label": "OpenReview",
+          "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:W7OEmFMy1HYC",
+          "review_venue": "MLSys 2027",
+          "arxiv_url": "https://arxiv.org/abs/2610.41825"
         },
         {
           "title": "Recency Is the Wrong Axis: A Negative Result on Windowed Deepest-Plane KV Caching in Looped Language Models",
@@ -111,9 +128,74 @@
           "url": "https://arxiv.org/abs/2610.34427",
           "link_label": "arXiv",
           "scholar": "https://scholar.google.com/citations?view_op=view_citation&user=plFrUlgAAAAJ&citation_for_view=plFrUlgAAAAJ:Tyk-4Ss8FVUC"
+        },
+        {
+          "title": "FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models",
+          "authors": [
+            "Runguo Li",
+            "Dezhen Lu",
+            "Zixiang Ni"
+          ],
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2611.34492",
+          "link_label": "arXiv",
+          "review_venue": "OSDI"
+        },
+        {
+          "title": "How Far Does Second-Order Linear Response Predict Quantization Mismatch? Pre-Registered Measurements on Five Language Models",
+          "authors": [
+            "Dezhen Lu",
+            "Zixiang Ni"
+          ],
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2611.12634",
+          "link_label": "arXiv",
+          "review_venue": "OSDI"
         }
       ],
-      "submissions": []
+      "submissions": [
+        {
+          "title": "Tile Capacity Bounds Query Grouping for Sparse MLA Attention",
+          "url": "https://openreview.net/forum?id=qn5WL6MHw9",
+          "venue": "MLSys 2027",
+          "authors": [
+            "Dezhen Lu",
+            "Chutian Wang",
+            "Runguo Li",
+            "Zixiang Ni",
+            "Yuchen Tang",
+            "Xingquan Kong",
+            "Jiaxing Yang",
+            "Jiarui Guo"
+          ]
+        },
+        {
+          "title": "Load or Recompute from Shared Tiers: Characterizing and Planning KV Restoration for Agent Serving",
+          "url": "https://openreview.net/forum?id=OE26w8aNnW",
+          "venue": "MLSys 2027",
+          "authors": [
+            "Runguo Li",
+            "Xuhan Sheng",
+            "Dezhen Lu",
+            "Zixiang Ni",
+            "Yuchen Tang"
+          ]
+        },
+        {
+          "title": "SpillKV: An SSD Session Store for Long-Context Multi-Turn Inference on One GPU",
+          "url": "https://openreview.net/forum?id=v7axZ5EQ8j",
+          "venue": "MLSys 2027",
+          "authors": [
+            "Runguo Li",
+            "Xuhan Sheng",
+            "Dezhen Lu",
+            "Zixiang Ni",
+            "Yuchen Tang"
+          ]
+        }
+      ]
     },
     {
       "id": "embodied-intelligence",

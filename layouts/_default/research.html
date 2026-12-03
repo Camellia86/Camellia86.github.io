@@ -6,7 +6,7 @@
       <p class="eyebrow">Research</p>
       <h1>{{ site.Params.author }}</h1>
       <p class="research-affiliation">Independent Researcher</p>
-      <p class="research-intro">My research spans machine learning, post-training, AI infrastructure, embodied intelligence, mathematics, and multimodal understanding and generation.</p>
+      <p class="research-intro">My research spans machine learning, post-training, agents, AI infrastructure, embodied intelligence, mathematics, and multimodal understanding and generation.</p>
     </div>
     <div class="research-profile-links" aria-label="Academic profiles">
       <a href="{{ $research.scholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
@@ -20,7 +20,7 @@
         <p class="research-nav-label">Research areas</p>
         <ol>
           {{ range $research.categories }}
-          <li><a href="#{{ .id }}"><span>{{ .label }}</span><span class="research-nav-count">{{ add (len .papers) (len .submissions) }}</span></a></li>
+          <li><a href="#{{ .id }}"><span>{{ .label }}</span><span class="research-nav-count">{{ add (add (len .papers) (len .submissions)) (len (.ongoing | default (slice))) }}</span></a></li>
           {{ end }}
         </ol>
       </nav>
@@ -48,9 +48,13 @@
             </div>
             <p class="research-authors">{{ range $i, $author := .authors }}{{ if $i }}, {{ end }}{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
             <p class="research-venue">{{ .venue }}</p>
+            {{ with .review_venue }}<p class="research-review-status">Under review · {{ . }}</p>{{ end }}
             <div class="research-paper-links">
               <a href="{{ .url }}">{{ .link_label }} <span aria-hidden="true">↗</span></a>
+              {{ with .arxiv_url }}<a href="{{ . }}">arXiv</a>{{ end }}
+              {{ if .scholar }}
               <a href="{{ .scholar }}" aria-label="Google Scholar record for {{ .title }}">Scholar <span aria-hidden="true">↗</span></a>
+              {{ end }}
             </div>
           </li>
           {{ end }}
@@ -60,6 +64,21 @@
         {{ with .submissions }}
         <h3 class="research-group-label research-submissions-label">Under review</h3>
         <ul class="research-submissions">
+          {{ range . }}
+          <li>
+            {{ if reflect.IsMap . }}
+            <a href="{{ .url }}">{{ .title }}</a>
+            {{ with .authors }}<p class="research-authors">{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>{{ end }}
+            {{ with .venue }}<span class="research-review-status">{{ . }}</span>{{ end }}
+            {{ else }}{{ . }}{{ end }}
+          </li>
+          {{ end }}
+        </ul>
+        {{ end }}
+
+        {{ with .ongoing }}
+        <h3 class="research-group-label research-submissions-label">Work in progress</h3>
+        <ul class="research-submissions research-ongoing">
           {{ range . }}<li>{{ . }}</li>{{ end }}
         </ul>
         {{ end }}
