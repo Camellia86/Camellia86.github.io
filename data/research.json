@@ -347,6 +347,25 @@
             "Long-Context Inference",
             "Multi-Turn LLM Serving"
           ]
+        },
+        {
+          "title": "FTKV: Structured KV Storage and Fine-Grained Retrieval for Streaming Video Question Answering",
+          "authors": [
+            "Binqin Shi",
+            "Wenshuo Peng",
+            "Wenhao Gao",
+            "Zixiang Ni",
+            "Fei Li",
+            "Song Liu",
+            "Weiguo Wu",
+            "Jinyu Wang",
+            "Shiqiang Nie"
+          ],
+          "topics": [
+            "Streaming Video Question Answering",
+            "KV Cache Storage",
+            "Fine-Grained Retrieval"
+          ]
         }
       ]
     },
@@ -381,6 +400,51 @@
             "Bin Chong"
           ],
           "et_al": true
+        },
+        {
+          "title": "GAUGE-Trail: Held-Out Embodiment Auditing of Navigation World Model",
+          "authors": [
+            "Bin Chong",
+            "Feiyu Han",
+            "Shang Luo",
+            "Chenhao Wu",
+            "Zixiang Ni",
+            "Yingguang Yang",
+            "Feng Zhang",
+            "Yang Liu",
+            "Qian Li",
+            "Chongyang Zhang",
+            "Hao Zheng",
+            "Xu Kefu",
+            "Congjing Ran"
+          ],
+          "topics": [
+            "Navigation World Models",
+            "Held-Out Embodiment Auditing"
+          ]
+        },
+        {
+          "title": "Search or Scoring? Diagnosing Why Visual World-Model Planners Fail",
+          "authors": [
+            "Haoxuan Jia",
+            "Yang Liu",
+            "Shang Luo",
+            "Chenhao Wu",
+            "Zixiang Ni",
+            "Yingguang Yang",
+            "Feng Zhang",
+            "Chongyang Zhang",
+            "Hao Zheng",
+            "Xu Kefu",
+            "Congjing Ran",
+            "Jifeng Zhu",
+            "Bin Chong"
+          ],
+          "topics": [
+            "Visual Model-Based Planning",
+            "Action Search",
+            "Trajectory Scoring"
+          ]
         }
       ]
     },
@@ -590,7 +654,29 @@
           "abstract_source_url": "https://doi.org/10.1007/978-3-031-78389-0_18"
         }
       ],
-      "submissions": []
+      "submissions": [
+        {
+          "title": "MoTRE: Provenance-Guided Mixture of Textual Rule Experts for Multimodal Intent Recognition with Stickers",
+          "authors": [
+            "Zixiang Ni",
+            "Binqin Shi",
+            "Haowen Yang",
+            "XiongFan Zhang",
+            "Zhiyu Wang",
+            "Zichen Qin",
+            "Xinjie Yang",
+            "Zimo Gong",
+            "Wenlong Li",
+            "Yifei Xu"
+          ],
+          "topics": [
+            "Multimodal Intent Recognition",
+            "Textual Rule Learning",
+            "Expert Routing"
+          ],
+          "abstract": "Social media stickers and chat context encode rich yet nuanced intent representations. Distinguishing these confusable intents remains a key challenge for multimodal intent recognition with stickers (MIRS). Verbalized learning enables frozen multimodal large language models (MLLMs) to learn reusable natural-language rules through trial-and-error on training samples to disambiguate such intents, which has shown promise for transfer to open-vocabulary MIRS. However, extending these approaches to the full corpus incurs prohibitive training costs through repeated refinement, while the growing rule bank strains the limited inference context budget. To address these challenges, we propose MoTRE (Mixture of Textual Rule Experts), a traceable framework that combines full-corpus rule learning with dual-path routing for open-vocabulary intent recognition. Unlike Mixture-of-Experts (MoE), which encode training evidence implicitly in distributed parameters, MoTRE represents each expert as an explicit textual rule induced by a discrete prediction and traceable to its source sample. We derive a signed log-odds score as a citation-conditioned reliability score from predictions citing each expert. After an initial full-corpus pass, MoTRE revisits only the source samples of unreliable experts in subsequent epochs, thereby reducing offline computational costs without repeated full-corpus traversal. At inference, candidate-conditioned activation and dual-path routing select experts according to the citation-conditioned score and contextual applicability. This process yields a compact set of activated experts that filters irrelevant rule noise, prevents overflowing context window, and distills richer semantic cues for open-vocabulary intent recognition. MoTRE achieves state-of-the-art performance on MSAIRS and open-vocabulary CSMSA-I while reducing total offline token cost by 79.8% relative to full-corpus refinement."
+        }
+      ]
     }
   ]
 }
